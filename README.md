@@ -1,8 +1,9 @@
 ANOVATS (ANOVA for small-sample time series data)
-This package is applicable to detect sifnificant difference among onceanic reagions like polygone or strata.
-This method is motivated from a study in ICES Working Group of the North Sea, where are considered the ecological variations
-among strata in Integrated Ecosystem Assessment. The data usually include a few decades annual samples, which is limiting the
-applicability of calssical time series methods. This method explores differences in homogeneity across all areas and grouping 
-presenting similar averaged level. Those outputs will support expert knowledge objectively.
-This method is developed from Goto, Y., Solvang, H.K., Taniguchi, M., and Falkenhaug, T.
+This package can be applicable to detect sifnificant difference between marine regions, such as polygone or strata.
+This method draws inspiration from research conducted by the ICES North Sea Working Group, where examined ecological variability between
+strata in the context of Integrated Ecosystem Assessment. The data typically include annual samples spanning a few decadess which limits the
+scope of conventional time series analysis methods. This method investigates differences in homogeneity across the entire study area and
+groups areas with similar average levels. These outputs provide objective support for expert insights and new perspectives.
+
+This method has been developed from Goto, Y., Solvang, H.K., Taniguchi, M., and Falkenhaug, T.
 Reference: arXiv:2511.08070v1
