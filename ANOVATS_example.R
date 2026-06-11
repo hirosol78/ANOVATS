@@ -1,4 +1,13 @@
 ##############################################################################################################
+# Note on Input Data Format:
+# The core functions such as `recursive_divide_areas()` are designed exclusively for univariate time series. 
+# However, the functions require the input data to be formatted as a 3-dimensional array with the specific 
+# dimension order: (Area, 1, Time). Therefore, the input dimensions must be strictly formatted as `(A, 1, T)`, 
+# where `A` is the number of areas and `T` is the length of the time series. The second dimension is 
+# essentially a dummy dimension and must always be 1.
+##############################################################################################################
+
+
 source("test_function.R")
 source("ANOVATS4_functions.R")
 
