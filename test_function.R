@@ -225,18 +225,18 @@ VMA1_iid <- function(n, n_start, coef, p, error){
 }
 
 
-# 無相関 (iid) 用の VAR(1) 生成関数
+# VAR(1) generation function for uncorrelated (iid) errors
 VAR1_iid <- function(n, n_start, coef, p, error){
   shape <- 50
   x <- array(0, dim=c((n+n_start), p))
   
-  # イノベーション(誤差項)を一括生成して計算を高速化
+  # Generate innovations (error terms) all at once to speed up computation
   if (error == 1) {
     eps <- matrix(rnorm((n+n_start)*p, mean=0, sd=1), ncol=p)
   } else if (error == 2) {
     eps <- matrix(rt((n+n_start)*p, df=5), ncol=p)
   } else if (error == 3) {
-    # VMA1_iidと同じ中心化補正
+    # Same centering adjustment as in VMA1_iid
     eps_raw <- rsn((n+n_start)*p, xi=0, omega=1, alpha=shape) - shape/sqrt(1+shape^2)*sqrt(2)/sqrt(pi)
     eps <- matrix(eps_raw, ncol=p)
   }
@@ -248,18 +248,18 @@ VAR1_iid <- function(n, n_start, coef, p, error){
   return(x[(n_start+1):(n+n_start),])
 }
 
-# 相関あり 用の VAR(1) 生成関数
+# VAR(1) generation function for correlated errors
 VAR1 <- function(n, n_start, coef, p, sigma, error){
   shape <- 50
   x <- array(0, dim=c((n+n_start), p))
   
-  # イノベーション(誤差項)を一括生成
+  # Generate innovations (error terms) all at once
   if (error == 1) {
     eps <- rmvnorm((n+n_start), rep(0, p), sigma)
   } else if (error == 2) {
     eps <- rmvt((n+n_start), delta = rep(0, p), sigma = sigma, df = 5)
   } else if (error == 3) {
-    # VMA1と同じ中心化補正をベクトル化して一括処理
+    # Vectorized centering adjustment, same as in VMA1
     alpha_vec <- rep(shape, p)
     mean_adj <- sqrt(2/pi) * sigma %*% alpha_vec / as.numeric(sqrt(1 + t(alpha_vec) %*% sigma %*% alpha_vec))
     eps_raw <- rmsn((n+n_start), xi=rep(0, p), Omega=sigma, alpha=alpha_vec)
